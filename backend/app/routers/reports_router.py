@@ -5,11 +5,32 @@ from sqlalchemy.orm import Session
 from sqlalchemy import func, extract, case
 
 from app.database import get_db
-from app.models import Book, User, BorrowTransaction
+from app.models import Book, User, BorrowTransaction, Reservation
 from app.schemas import MostBorrowedBook, ActiveUser, MonthlyStats, BorrowTransactionResponse
 from app.dependencies import require_roles
 
 router = APIRouter()
+
+
+@router.get("", response_model=dict)
+def get_reports_summary(
+    current_user: User = Depends(require_roles(["admin", "librarian"])),
+    db: Session = Depends(get_db),
+):
+    """Get a summary of all reports/system statistics."""
+    total_books = db.query(Book).count()
+    total_users = db.query(User).count()
+    borrowed_books = db.query(BorrowTransaction).filter(BorrowTransaction.status == "borrowed").count()
+    overdue_books = db.query(BorrowTransaction).filter(BorrowTransaction.status == "overdue").count()
+    pending_reservations = db.query(Reservation).filter(Reservation.status == "pending").count()
+
+    return {
+        "total_books": total_books,
+        "total_users": total_users,
+        "borrowed_books": borrowed_books,
+        "overdue_books": overdue_books,
+        "pending_reservations": pending_reservations
+    }
 
 
 @router.get("/most-borrowed", response_model=list[MostBorrowedBook])

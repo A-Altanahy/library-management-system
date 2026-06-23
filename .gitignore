@@ -28,3 +28,7 @@ postgres_data/
 
 # Logs
 *.log
+
+# Local Development / Database
+*.db
+backend/.env

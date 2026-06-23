@@ -2,7 +2,7 @@
  * API Client — Centralized HTTP client with JWT authentication
  */
 const API = {
-    baseUrl: '/api',
+    baseUrl: window.location.hostname === 'localhost' && window.location.port !== '80' && window.location.port !== '' ? 'http://localhost:8000/api' : '/api',
 
     /**
      * Get the stored JWT token

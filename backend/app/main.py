@@ -27,18 +27,26 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Include all routers
+# Include all routers with /api prefix (for frontend)
 app.include_router(auth_router.router, prefix="/api/auth", tags=["Authentication"])
 app.include_router(books_router.router, prefix="/api/books", tags=["Books"])
 app.include_router(borrow_router.router, prefix="/api", tags=["Borrowing"])
 app.include_router(reservations_router.router, prefix="/api/reservations", tags=["Reservations"])
 app.include_router(users_router.router, prefix="/api/users", tags=["Users"])
 app.include_router(reports_router.router, prefix="/api/reports", tags=["Reports"])
+
+# Include all routers without /api prefix as aliases (to match exact REST API examples in requirements PDF)
+app.include_router(auth_router.router, prefix="/auth", tags=["Authentication"])
+app.include_router(books_router.router, prefix="/books", tags=["Books"])
+app.include_router(borrow_router.router, prefix="", tags=["Borrowing"])
+app.include_router(reservations_router.router, prefix="/reservations", tags=["Reservations"])
+app.include_router(users_router.router, prefix="/users", tags=["Users"])
+app.include_router(reports_router.router, prefix="/reports", tags=["Reports"])
 
 
 @app.get("/api/health", tags=["Health"])
