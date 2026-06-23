@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Library Management System — Manage books, borrowing, reservations, and users with a modern web interface.">
+    <title>Library Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Toast notification container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- ═══════════════════ AUTH PAGES ═══════════════════ -->
+
+    <!-- Login Page -->
+    <div id="page-login" class="auth-container hidden">
+        <div class="auth-card">
+            <div class="brand-section">
+                <div class="brand-icon-lg">📚</div>
+                <h1>Welcome Back</h1>
+                <p class="subtitle">Sign in to your library account</p>
+            </div>
+            <form id="login-form">
+                <div class="form-group">
+                    <label class="form-label" for="login-username">Username</label>
+                    <input type="text" id="login-username" class="form-input" placeholder="Enter your username" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="login-password">Password</label>
+                    <input type="password" id="login-password" class="form-input" placeholder="Enter your password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg" id="login-btn">Sign In</button>
+            </form>
+            <div class="auth-footer">
+                Don't have an account? <a href="#" id="show-register">Create one</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="page-register" class="auth-container hidden">
+        <div class="auth-card">
+            <div class="brand-section">
+                <div class="brand-icon-lg">📚</div>
+                <h1>Create Account</h1>
+                <p class="subtitle">Join the library management system</p>
+            </div>
+            <form id="register-form">
+                <div class="form-group">
+                    <label class="form-label" for="reg-fullname">Full Name</label>
+                    <input type="text" id="reg-fullname" class="form-input" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="reg-username">Username</label>
+                    <input type="text" id="reg-username" class="form-input" placeholder="Choose a username" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="reg-email">Email</label>
+                    <input type="email" id="reg-email" class="form-input" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="reg-password">Password</label>
+                    <input type="password" id="reg-password" class="form-input" placeholder="Create a password (min 6 chars)" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="reg-role">Role</label>
+                    <select id="reg-role" class="form-select">
+                        <option value="student">Student</option>
+                        <option value="librarian">Librarian</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg" id="register-btn">Create Account</button>
+            </form>
+            <div class="auth-footer">
+                Already have an account? <a href="#" id="show-login">Sign in</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════ MAIN APP LAYOUT ═══════════════════ -->
+    <div id="app-layout" class="app-wrapper hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">📚</div>
+                <h2>LibraryMS</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <div class="nav-item active" data-page="dashboard" id="nav-dashboard">
+                        <span class="nav-icon">📊</span>
+                        <span>Dashboard</span>
+                    </div>
+                    <div class="nav-item" data-page="books" id="nav-books">
+                        <span class="nav-icon">📖</span>
+                        <span>Book Catalog</span>
+                    </div>
+                </div>
+                <div class="nav-section">
+                    <div class="nav-section-title">Transactions</div>
+                    <div class="nav-item" data-page="borrow" id="nav-borrow">
+                        <span class="nav-icon">🔄</span>
+                        <span>Borrow / Return</span>
+                    </div>
+                    <div class="nav-item" data-page="reservations" id="nav-reservations">
+                        <span class="nav-icon">🔖</span>
+                        <span>Reservations</span>
+                    </div>
+                </div>
+                <div class="nav-section" id="admin-nav-section">
+                    <div class="nav-section-title">Administration</div>
+                    <div class="nav-item" data-page="users" id="nav-users">
+                        <span class="nav-icon">👥</span>
+                        <span>Users</span>
+                    </div>
+                    <div class="nav-item" data-page="reports" id="nav-reports">
+                        <span class="nav-icon">📈</span>
+                        <span>Reports</span>
+                    </div>
+                </div>
+            </nav>
+            <div class="sidebar-user">
+                <div class="user-avatar" id="user-avatar">A</div>
+                <div class="user-info">
+                    <div class="user-name" id="user-display-name">Admin</div>
+                    <div class="user-role" id="user-display-role">admin</div>
+                </div>
+                <button class="btn-logout" id="btn-logout" title="Sign out">🚪</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="content-header">
+                <div class="flex items-center gap-md">
+                    <button class="mobile-toggle" id="mobile-toggle">☰</button>
+                    <h1 id="page-title">Dashboard</h1>
+                </div>
+                <div id="header-actions"></div>
+            </header>
+            <div class="content-body" id="content-body">
+                <!-- Dynamic content loaded here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- ═══════════════════ MODAL ═══════════════════ -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal Title</h3>
+                <button class="modal-close" id="modal-close">✕</button>
+            </div>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/books.js"></script>
+    <script src="js/borrow.js"></script>
+    <script src="js/reservations.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
